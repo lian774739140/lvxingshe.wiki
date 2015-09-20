@@ -129,6 +129,7 @@ post参数
 例子  
 /info/1/2/headPhoto/name--------------------查询id为1和2用户的headPhoto和name属性值  
 /info/1/2/headPhoto/name/3/4/sex----查询id为1和2用户的headPhoto和name属性值，查询id为3和4用户的sex属性值  
+##### 注意，一套ID的用户必须是同一身份的，比如，/info/1/2/headPhoto/name中，id为1，2的用户必须身份相同
 id可填0-10个，填0个默认查询用户自身资料  
 item可填0及0以上个，填0个默认查询所有可查询的资料  
 item可选参数  
