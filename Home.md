@@ -1,0 +1,180 @@
+#说明
+url:{必选参数}，[可选参数]  
+GET 不存在页面返回  
+`{status:-404}`  
+POST 不存在页面返回  
+http413
+
+# 登入注册
+
+***
+
+### 获取短信验证码 GET /phone_code/{phone_number}
+成功返回  
+`{status:1}`  
+获取失败返回  
+`{status:-1}`  
+被一小时内禁止获取验证码的手机号返回  
+`{status:-2}`  
+四位短信验证码过期时间：5分钟  
+
+***
+
+### 手机号注册 POST /phone/{phone_number}/{code}/{md5(password)}/{status}
+status=1表示学员，2表示教员  
+post参数见下表，可选0到多个  
+* name:姓名
+* sex:性别，值只能为‘男’或‘女’
+* headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
+成功返回  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9"}`  
+验证码失败返回  
+`{status:-1}`  
+手机号码已使用  
+`{status:-2}`  
+token存入cookie中，默认有效期3个月  
+同一号码连续验证码失败3次一小时内
+
+***
+
+### 用户登入 GET /login/{account}/{md5(password)}/[code]
+成功返回  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9"}`  
+账户或密码错误返回  
+`{status:-1}`  
+code验证码错误返回  
+`{status:-2}`
+
+***
+
+### token登入
+将获取的token保存在cookie中，成功将在返回的JSON中包含属性值  
+`account:[帐号ID,帐号级别,帐号昵称，帐号身份]`  
+失败或者直接浏览将在返回的JSON中包含属性值  
+`account:[0,0,null,2]`  
+##### 注意，在需要token的GET请求中，无token或错误的token将一律返回  
+`{status:-10}`  
+在需要token的请求中，因用户被锁定将返回  
+`{status:-11,rank:-30}`  
+帐号级别  
+* ————————3:注册并通过（短信或邮箱）验证且填完必填信息的用户（正常用户）
+* ————————2:注册并通过（短信或邮箱）验证但未填完必填信息的用户
+* ————————1:注册但并未通过邮箱验证的用户
+* ————————0:未注册的用户（游客）
+* ——————-30:注册但恶意上传头像的用户
+
+***
+
+# 资料查看编辑
+
+***
+
+### 资料编辑 POST /info
+数据提交采取表单形式，可任意选择以下参数提交，重名提交将以最后的属性值为准。需要token,无有效token将返回http402。  
+post参数
+* -----上传头像：headPhoto，上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30
+* ---------姓名:name
+* ---------性别:sex，值只能为‘男’或‘女’  
+全部成功返回  
+```
+{
+  status:1,
+  successEdit:[headPhoto,name,sex,...],
+  successEditInfo:{
+                    headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
+                    name:'小明',
+                    sex:'男',
+                    ...
+                  },
+  failEdit:[],
+  failEditInfo:{}
+}
+```
+部分成功返回
+```
+{
+  status:-1,
+  successEdit:[headPhoto,...],
+  successEditInfo:{
+                    headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
+                    ...
+                  },
+  failEdit:[name,...],
+  failEditInfo:{
+                 name:'非法字符',
+                 sex:'...'
+                 ...
+               }
+}
+```
+全部失败返回
+```
+{
+  status:-2,
+  successEdit:[],
+  successEditInfo:{},
+  failEdit:[headPhoto,name,sex,...],
+  failEditInfo:{
+                 head_photo:'服务器错误',
+                 name:'...',
+                 ...
+               }
+}
+```
+
+***
+
+### 查看资料 GET /info/{id[/id[/...]]}/[item[/item[/...]]]
+例子  
+/info/1/2/headPhoto/name--------------------查询id为1和2用户的headPhoto和name属性值  
+/info/1/2/headPhoto/name/3/4/sex----查询id为1和2用户的headPhoto和name属性值，查询id为3和4用户的sex属性值  
+id可填0-10个，填0个默认查询用户自身资料  
+item可填0及0以上个，填0个默认查询所有可查询的资料  
+item可选参数  
+* ---------头像:headPhoto
+* ---------姓名:name
+* ---------性别:sex  
+查询返回  
+```
+{
+  status:1,
+  results:[
+           [
+             {
+               id:1,
+               headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
+               name:'hello',
+               ...
+             } ,
+             ...
+           ],
+           ...
+          ]
+}
+```
+
+***
+
+# 视频处理
+
+***
+
+### 获取上传token GET /upload_token
+成功返回  
+```
+{
+  status:1,
+  uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:sf8nIyICZxvhWlGVZP2k2xVs35o=:IntcInNjb3BlXCI6XCJqaWFqaWFvOmZpbGVuYW1lXCIsXCJkZWFkbGluZVwiOjE0NDI1NjUxOTR9Ig=='
+}
+```
+
+***
+
+# IM
+
+***
+
+### 注册IM用户 GET /im/md5(md5(password))
+一般来讲，用户在注册的时候将自动为用户注册IM帐号。如登入IM不成功，可调用该API注册IM账户。  
+IM账户为APP的用户ID  
+IM密码为APP的用户密码连续两次md(5)  
