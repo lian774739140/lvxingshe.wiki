@@ -21,7 +21,7 @@ http413
 ***
 
 ### 手机号注册 POST /phone/{phone_number}/{code}/{md5(password)}/{status}
-status=1表示学员，2表示教员  
+status=1表示摄影师，2表示用户  
 post参数见下表，可选0到多个  
 * name:姓名
 * sex:性别，值只能为‘男’或‘女’
