@@ -27,7 +27,7 @@ post参数见下表，可选0到多个
 * sex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",user_id:0}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 验证码失败返回  
 `{status:-1}`  
 手机号码已使用  
@@ -39,7 +39,7 @@ token存入cookie中，默认有效期3个月
 
 ### 用户登入 GET /login/{account}/{md5(password)}/[code]
 成功返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",user_id:0}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 账户或密码错误返回  
 `{status:-1}`  
 code验证码错误返回  
