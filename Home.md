@@ -161,7 +161,8 @@ item可选参数
 
 ***
 
-### 获取上传token GET /upload_token
+### 获取上传token GET /upload_token/{type}
+type为上传图片类型  
 成功返回  
 ```
 {
