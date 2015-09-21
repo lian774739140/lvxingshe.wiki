@@ -157,7 +157,7 @@ item可选参数
 
 ***
 
-# 视频处理
+# 图片处理
 
 ***
 
@@ -170,6 +170,23 @@ type为上传图片类型
   uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:sf8nIyICZxvhWlGVZP2k2xVs35o=:IntcInNjb3BlXCI6XCJqaWFqaWFvOmZpbGVuYW1lXCIsXCJkZWFkbGluZVwiOjE0NDI1NjUxOTR9Ig=='
 }
 ```
+### 操作图片 POST /photo
+POST参数
+* albumId:不填或填0视为新建相册,已存在的视为更新
+* title:相册标题
+* description:相册描述
+* newPhotoCount:添加图片总数
+* coverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)
+* deletePhotoId:非新建相册情况下使用，采用英文分号(;)分隔，如 1;2;3
+
+### 操作相册 POST /album
+POST参数
+* albumId:不填或填0视为新建相册,已存在的视为更新
+* title:相册标题
+* description:相册描述
+* coverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)
+* deleteAlbumId:删除的album的id,不填或填0视为不删除任何相册，采用英文分号(;)分隔，如 1;2;3
+
 
 ***
 
