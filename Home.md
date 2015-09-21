@@ -178,7 +178,6 @@ POST参数
 * albumId:不填或填0视为新建相册,已存在的视为更新
 * albumTitle:相册标题
 * albumDescription:相册描述
-* deletePhotoId:非新建相册情况下使用，采用英文分号(;)分隔，如 1;2;3
 
 ### 操作相册 POST /album/[albumId]/[hasCoverPhoto]
 albumId:不填或填0视为新建相册,已存在的视为更新  
@@ -186,7 +185,6 @@ hasCoverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
-* deleteAlbumId:删除的album的id,不填或填0视为不删除任何相册，采用英文分号(;)分隔，如 1;2;3
 
 ### 删除图片 DELETE /photo/{albumId}/{photoId[/photoId[...]]}
 
