@@ -187,7 +187,7 @@ POST参数
          }
 }
 ```
-创建失败，已达允许相册上线（10个）返回  
+创建失败，超过允许创建相册数（5个）返回  
 `{status:-2}`
 
 ### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
