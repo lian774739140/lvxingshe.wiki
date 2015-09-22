@@ -172,7 +172,7 @@ type为上传图片类型
 }
 ```
 ### 操作图片 POST /album/new/{newPhotoCount}
-newPhotoCount:上传的照片数量，必须大于0
+newPhotoCount:上传的照片数量  
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
@@ -187,7 +187,7 @@ POST参数
          }
 }
 ```
-创建失败，已达允许相册上线（10个）返回
+创建失败，已达允许相册上线（10个）返回  
 `{status:-2}`
 
 ### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
