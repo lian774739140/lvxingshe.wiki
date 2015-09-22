@@ -173,21 +173,42 @@ type为上传图片类型
 ```
 ### 操作图片 POST /album/new/{newPhotoCount}
 newPhotoCount:上传的照片数量，必须大于0
-albumId:不填或填0视为新建相册,已存在的视为更新  
-hasCoverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)  
-POST参数
-* albumId:不填或填0视为新建相册,已存在的视为更新
-* albumTitle:相册标题
-* albumDescription:相册描述
-* newPhotoCount:
-
-### 相册添加 POST /album/new/[albumId]/[hasCoverPhoto]
-albumId:不填或填0视为新建相册,已存在的视为更新  
-hasCoverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)  
 POST参数
 * albumTitle:相册标题
-* albumDescription:相册描述
+* albumDescription:相册描述  
+成功返回  
+```
+{
+    status:1,
+    uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:wQ4ofysef1R7IKnrziqtomqyDvI=:eyJzY29wZSI6Im15LWJ1Y2tldDpzdW5mbG93ZXIuanBnIiwiZGVhZGxpbmUiOjE0NTE0OTEyMDAsInJldHVybkJvZHkiOiJ7XCJuYW1lXCI6JChmbmFtZSksXCJzaXplXCI6JChmc2l6ZSksXCJ3XCI6JChpbWFnZUluZm8ud2lkdGgpLFwiaFwiOiQoaW1hZ2VJbmZvLmhlaWdodCksXCJoYXNoXCI6JChldGFnKX0ifQ==',
+    keys:{
+              coverPhotoKey:'asdfghj',
+              otherKeys:['sdfggh','safdfds','ukkhc',...]
+         }
+}
+```
+创建失败，已达允许相册上线（10个）返回
+`{status:-2}`
 
+### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
+newPhotoCount:新传图片数量，填0表示无新增  
+hasCoverPhoto:填1表示没有更新，0表示更新  
+POST参数
+* albumTitle:相册标题
+* albumDescription:相册描述
+成功返回  
+```
+{
+    status:1,
+    uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:wQ4ofysef1R7IKnrziqtomqyDvI=:eyJzY29wZSI6Im15LWJ1Y2tldDpzdW5mbG93ZXIuanBnIiwiZGVhZGxpbmUiOjE0NTE0OTEyMDAsInJldHVybkJvZHkiOiJ7XCJuYW1lXCI6JChmbmFtZSksXCJzaXplXCI6JChmc2l6ZSksXCJ3XCI6JChpbWFnZUluZm8ud2lkdGgpLFwiaFwiOiQoaW1hZ2VJbmZvLmhlaWdodCksXCJoYXNoXCI6JChldGFnKX0ifQ==',
+    keys:{
+              coverPhotoKey:'asdfghj',
+              otherKeys:['sdfggh','safdfds','ukkhc',...]
+         }
+}
+```
+相册不存在或不属于该用户返回  
+`{status:-2}`
 
 ### 删除相册 GET /album/delete/{albumId}
 成功返回  
