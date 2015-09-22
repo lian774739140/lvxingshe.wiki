@@ -158,6 +158,7 @@ item可选参数
 ***
 
 # 图片处理
+##### Edited by lzh
 
 ***
 
@@ -170,7 +171,7 @@ type为上传图片类型
   uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:sf8nIyICZxvhWlGVZP2k2xVs35o=:IntcInNjb3BlXCI6XCJqaWFqaWFvOmZpbGVuYW1lXCIsXCJkZWFkbGluZVwiOjE0NDI1NjUxOTR9Ig=='
 }
 ```
-### 操作图片 POST /photo/{newPhotoCount}/[albumId]/[hasCoverPhoto]
+### 操作图片 POST /album/new/{newPhotoCount}
 newPhotoCount:上传的照片数量，必须大于0
 albumId:不填或填0视为新建相册,已存在的视为更新  
 hasCoverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)  
@@ -178,18 +179,21 @@ POST参数
 * albumId:不填或填0视为新建相册,已存在的视为更新
 * albumTitle:相册标题
 * albumDescription:相册描述
+* newPhotoCount:
 
-### 操作相册 POST /album/[albumId]/[hasCoverPhoto]
+### 相册添加 POST /album/new/[albumId]/[hasCoverPhoto]
 albumId:不填或填0视为新建相册,已存在的视为更新  
 hasCoverPhoto:不填或0表示没有更新或添加，1表示更新或添加(由albumId而定)  
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
 
-### 删除图片 DELETE /photo/{albumId}/{photoId[/photoId[...]]}
 
-### 删除相册 DELETE /album/{albumId[/album[...]]}
-
+### 删除相册 GET /album/delete/{albumId}
+成功返回  
+`{status:1}`
+相册不存在返回
+`{status:-1}`
 
 ***
 
