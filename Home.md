@@ -162,15 +162,6 @@ item可选参数
 
 ***
 
-### 获取上传token GET /upload_token/{type}
-type为上传图片类型  
-成功返回  
-```
-{
-  status:1,
-  uploadToken:'U3_IEzs0bsE4BJvqhQNVcndPcL15bGsVEUBD7FQG:sf8nIyICZxvhWlGVZP2k2xVs35o=:IntcInNjb3BlXCI6XCJqaWFqaWFvOmZpbGVuYW1lXCIsXCJkZWFkbGluZVwiOjE0NDI1NjUxOTR9Ig=='
-}
-```
 ### 操作图片 POST /album/new/{newPhotoCount}
 newPhotoCount:上传的照片数量  
 POST参数
