@@ -183,7 +183,7 @@ POST参数
 
 ### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
 newPhotoCount:新传图片数量，填0表示无新增  
-hasCoverPhoto:填1表示没有更新，0表示更新  
+coverPhotoId:0表示更新  
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
