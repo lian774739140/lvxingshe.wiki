@@ -163,7 +163,7 @@ item可选参数
 ***
 
 ### 操作图片 POST /album/new/{newPhotoCount}
-newPhotoCount:上传的照片数量  
+newPhotoCount:上传的照片数量，一个相册最多上传10张  
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
@@ -182,7 +182,7 @@ POST参数
 `{status:-2}`
 
 ### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
-newPhotoCount:新传图片数量，填0表示无新增  
+newPhotoCount:新传图片数量，填0表示无新增，一个相册最多10张  
 coverPhotoId:0表示更新  
 POST参数
 * albumTitle:相册标题
