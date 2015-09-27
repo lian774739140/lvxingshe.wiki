@@ -232,8 +232,10 @@ userId 不填默认返回用户自身所有相册
           ]
 }
 ```
-失败返回  
-`{status:-1}`
+部分失败返回  
+`{status:-1}`  
+全部失败返回  
+`{status:-2}`
 
 ### 查看相册 GET /albumx/{albumUid[/albumUid[...]]}
 成功返回  
@@ -261,6 +263,11 @@ userId 不填默认返回用户自身所有相册
           ]
 }
 ```
+部分失败返回  
+`{status:-1}`  
+全部失败返回  
+`{status:-2}`  
+
 ##### 附注，支持 GET /albumx/[userId]/[albumUid] 这种userId和albumUid混排的查询
 
 ***
