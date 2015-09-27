@@ -207,6 +207,62 @@ POST参数
 相册不存在返回
 `{status:-1}`
 
+##### edited by xh
+
+### 查看用户相册 GET /albumx/[userId[/userId[...]]]
+userId 不填默认返回用户自身所有相册
+成功返回  
+```
+{
+  status:1,
+  results:[
+           [            
+            {
+              userId:1,
+              albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+              albumTitle:'相册名',
+              albumDescription:'相册描述',
+              coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
+              sum:5,
+              c_time:'2015-09-24 15:51:55'              
+            },
+            ...
+           ],
+           ...
+          ]
+}
+```
+失败返回  
+`{status:-1}`
+
+### 查看相册 GET /albumx/{albumUid[/albumUid[...]]}
+成功返回  
+```
+{
+  status:1,
+  results:[
+            {
+              userId:1,
+              albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+              albumTitle:'相册名',
+              albumDescription:'相册描述',
+              coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
+              sum:5,
+              c_time:'2015-09-24 15:51:55',
+              photoResults:[
+                            {
+                              'photoUid':'06d556092e83e759a1bf3ef75bd27d4f',
+                              'photoKey':'e3ef76b4d5d02b0eb6a1557a9cf78907'
+                            },
+                            ...
+                           ]
+            },
+            ...
+          ]
+}
+```
+##### 附注，支持 GET /albumx/[userId]/[albumUid] 这种userId和albumUid混排的查询
+
 ***
 
 # IM
