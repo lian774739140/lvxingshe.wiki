@@ -182,7 +182,7 @@ POST参数
 创建失败，超过允许创建相册数（5个）返回  
 `{status:-2}`
 
-### 相册添加 POST /album/edit/{albumId}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
+### 相册添加 POST /album/edit/{albumUid}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
 newPhotoCount:新传图片数量，填0表示无新增，一个相册最多10张  
 coverPhotoId:0表示更新  
 POST参数
@@ -202,7 +202,7 @@ POST参数
 相册不存在或不属于该用户返回  
 `{status:-2}`
 
-### 删除相册 GET /album/delete/{albumId}
+### 删除相册 GET /album/delete/{albumUid}
 成功返回  
 `{status:1}`
 相册不存在返回
