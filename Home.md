@@ -167,6 +167,7 @@ newPhotoCount:上传的照片数量，一个相册最多上传10张
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
+* charge:价格，比如100/一小时，100/一天，100/一单，面议
 成功返回  
 ```
 {
