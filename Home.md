@@ -151,7 +151,8 @@ item可选参数
   results:[
            [
              {
-               id:1,
+               userId:1,
+               isStar:true,//是否被收藏
                headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
                userName:'hello',
                ...
