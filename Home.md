@@ -27,7 +27,8 @@ post参数见下表，可选0到多个
 * sex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
-* userCity:六位城市码，如010101  
+* userCity:六位城市码，如010101
+* userDescription:个人描述，400字（中文）以内  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 验证码失败返回  
 `{status:-1}`  
@@ -77,7 +78,8 @@ post参数
 * sex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
-* userCity:六位城市码，如010101  
+* userCity:六位城市码，如010101
+* userDescription:个人描述
 全部成功返回  
 ```
 {
@@ -291,3 +293,11 @@ userId 不填默认返回用户自身所有相册
 一般来讲，用户在注册的时候将自动为用户注册IM帐号。如登入IM不成功，可调用该API注册IM账户。  
 IM账户为APP的用户ID  
 IM密码为APP的用户密码连续两次md(5)  
+
+***
+
+搜索
+
+***
+
+### GET /search/
