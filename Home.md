@@ -23,8 +23,8 @@ http413
 ### 手机号注册 POST /phone/{phone_number}/{code}/{md5(password)}/{status}
 status=1表示摄影师，2表示用户  
 post参数见下表，可选0到多个  
-* name:姓名
-* sex:性别，值只能为‘男’或‘女’
+* userName:姓名
+* userSex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
 * userCity:六位城市码，如010101
@@ -74,8 +74,8 @@ code验证码错误返回
 ### 资料编辑 POST /info
 数据提交采取表单形式，可任意选择以下参数提交，重名提交将以最后的属性值为准。需要token,无有效token将返回http402。  
 post参数
-* name:姓名
-* sex:性别，值只能为‘男’或‘女’
+* userName:姓名
+* userSex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
 * userCity:六位城市码，如010101
@@ -87,8 +87,8 @@ post参数
   successEdit:[headPhoto,name,sex,...],
   successEditInfo:{
                     headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
-                    name:'小明',
-                    sex:'男',
+                    userName:'小明',
+                    userSex:'男',
                     ...
                   },
   failEdit:[],
@@ -106,8 +106,8 @@ post参数
                   },
   failEdit:[name,...],
   failEditInfo:{
-                 name:'非法字符',
-                 sex:'...'
+                 userName:'非法字符',
+                 userSex:'...'
                  ...
                }
 }
@@ -121,7 +121,7 @@ post参数
   failEdit:[headPhoto,name,sex,...],
   failEditInfo:{
                  head_photo:'服务器错误',
-                 name:'...',
+                 userName:'...',
                  ...
                }
 }
@@ -138,11 +138,12 @@ post参数
 id可填0-10个，填0个默认查询用户自身资料  
 item可填0及0以上个，填0个默认查询所有可查询的资料  
 item可选参数  
-* name:姓名
-* sex:性别
+* userName:姓名
+* userSex:性别
 * headPhoto:头像key
 * userCity:六位城市码，如010101  
 * status:用户类型，1为摄影师，2为教员
+* c_time:用户注册时间，如，2015-09-19 16:13:03  
 查询返回  
 ```
 {
@@ -152,7 +153,7 @@ item可选参数
              {
                id:1,
                headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
-               name:'hello',
+               userName:'hello',
                ...
              } ,
              ...
@@ -296,8 +297,55 @@ IM密码为APP的用户密码连续两次md(5)
 
 ***
 
-搜索
+# 搜索
 
 ***
 
-### GET /search/
+### GET /search/[startPage[/pageNum]]/[item[/item[...]]]
+starPage为搜索起始页数，不填默认为0  
+pageNum为搜索结果数，不填默认为10  
+item为搜索内容，可选  
+* 城市  
+不选默认本地搜索  
+成功返回  
+```
+{
+  status:1,
+  startPage:0,
+  pageNum:10,
+  results:[
+             {
+                resultType:1,//搜索结果类型，1表示服务，2表示摄影师，不同类型数据结构不一样，目前只返回服务类型结果
+                albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                albumTitle:'旅行跟拍',
+                coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                chargeType:1,
+                chargeValue:100,
+                userDatas:{
+                            userId:1,
+                            userName:'小鸣',
+                            userSex:'男',
+                            headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                          }
+             },
+             {
+                resultType:2,
+                userId:2,
+                userName:'大鸣',
+                userSex:'男',
+                headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                userDescription:'人生如梦,一樽还酹江月',
+                userStar:10,//用户被收藏量
+                albumDatas:[//至多显示4个相册
+                             {
+                               albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                               albumTitle:'婚纱照',
+                               coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907'
+                             },
+                             ...
+                           ]
+             },
+             ...
+          ]
+}
+```
