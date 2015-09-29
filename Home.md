@@ -264,7 +264,7 @@ userId 不填默认返回用户自身所有相册
               c_time:'2015-09-24 15:51:55',
               photoResults:[
                             {
-                              'photoUid':'06d556092e83e759a1bf3ef75bd27d4f',
+                              'photoId':1,
                               'photoKey':'e3ef76b4d5d02b0eb6a1557a9cf78907'
                             },
                             ...
