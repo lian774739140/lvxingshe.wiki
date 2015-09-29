@@ -315,7 +315,7 @@ item为搜索内容，可选
   pageNum:10,
   results:[
              {
-                resultType:1,//搜索结果类型，1表示服务，2表示摄影师，不同类型数据结构不一样，目前只返回服务类型结果
+                resultType:1,//搜索结果类型，1表示服务，2表示摄影师，不同类型数据结构不一样
                 albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                 albumTitle:'旅行跟拍',
                 coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
@@ -349,3 +349,16 @@ item为搜索内容，可选
           ]
 }
 ```
+
+***
+
+# 收藏
+
+***
+### 添加收藏 GET /star/{userId}
+成功返回  
+`{status:1}`  
+收藏失败返回  
+`{status:-1}`  
+已收藏过返回  
+`{status:-2}`
