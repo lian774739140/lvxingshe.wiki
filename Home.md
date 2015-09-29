@@ -27,6 +27,7 @@ post参数见下表，可选0到多个
 * sex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
 成功返回  
+* userCity:六位城市码，如010101  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 验证码失败返回  
 `{status:-1}`  
@@ -72,9 +73,11 @@ code验证码错误返回
 ### 资料编辑 POST /info
 数据提交采取表单形式，可任意选择以下参数提交，重名提交将以最后的属性值为准。需要token,无有效token将返回http402。  
 post参数
-* -----上传头像：headPhoto，上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30
-* ---------姓名:name
-* ---------性别:sex，值只能为‘男’或‘女’  
+* name:姓名
+* sex:性别，值只能为‘男’或‘女’
+* headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
+成功返回  
+* userCity:六位城市码，如010101  
 全部成功返回  
 ```
 {
@@ -133,9 +136,11 @@ post参数
 id可填0-10个，填0个默认查询用户自身资料  
 item可填0及0以上个，填0个默认查询所有可查询的资料  
 item可选参数  
-* ---------头像:headPhoto
-* ---------姓名:name
-* ---------性别:sex  
+* name:姓名
+* sex:性别
+* headPhoto:头像key
+* userCity:六位城市码，如010101  
+* status:用户类型，1为摄影师，2为教员
 查询返回  
 ```
 {
@@ -167,7 +172,9 @@ newPhotoCount:上传的照片数量，一个相册最多上传10张
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
-* charge:价格，比如100/一小时，100/一天，100/一单，面议。可多选，用英文逗号分开。  
+* albumCity:相册所属地，必填
+* chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
+* chargeValue:收费金额,面议不需要填  
 成功返回  
 ```
 {
@@ -188,6 +195,9 @@ coverPhotoId:0表示更新
 POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
+* albumCity:相册所属地，必填
+* chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
+* chargeValue:收费金额,面议默认不需要填  
 成功返回  
 ```
 {
