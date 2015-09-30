@@ -152,7 +152,8 @@ item可选参数
            [
              {
                userId:1,
-               isStar:1,//是否被收藏，0表示没有被收藏，1收藏
+               isStar:1,//是否被收藏,0表示没有被收藏,1收藏
+               userStar:10,//用户被收藏数,0表示没有
                headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
                userName:'hello',
                ...
