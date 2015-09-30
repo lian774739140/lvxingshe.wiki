@@ -371,7 +371,7 @@ item为搜索内容，可选
 # 收藏
 
 ***
-### 添加收藏 GET /star/[userId]
+### 添加收藏 GET /star/[userId] OR GET /star/[albumUid]
 userId不选或填用户本身，返回用户的收藏  
 成功返回  
 ```
