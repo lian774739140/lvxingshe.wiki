@@ -402,6 +402,7 @@ userId不选或填用户本身，返回用户的收藏
                 headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                 userDescription:'人生如梦,一樽还酹江月',
                 userStar:10,//用户被收藏量
+                isStar:1,
                 albumDatas:[//至多显示4个相册
                              {
                                albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
