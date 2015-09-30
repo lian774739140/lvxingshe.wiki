@@ -246,7 +246,9 @@ userId 不填默认返回用户自身所有相册
               chargeValue:'100',
               coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
               sum:5,
-              c_time:'2015-09-24 15:51:55'              
+              c_time:'2015-09-24 15:51:55',
+              isStar:1,
+              albumStar:10
             },
             ...
            ],
@@ -278,6 +280,8 @@ userId 不填默认返回用户自身所有相册
               coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
               sum:5,
               c_time:'2015-09-24 15:51:55',
+              isStar:0,
+              albumStar:10,
               photoResults:[
                             {
                               'photoId':1,
@@ -337,6 +341,8 @@ item为搜索内容，可选
                 chargeType:1,
                 chargeValue:'100',
                 coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                isStar:1,
+                albumStar:10,
                 userDatas:{
                             userId:1,
                             userName:'小鸣',
@@ -350,7 +356,8 @@ item为搜索内容，可选
                 userName:'大鸣',
                 userSex:'男',
                 headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
-                userDescription:'人生如梦,一樽还酹江月',
+                userDescription:'人生如梦,一樽还酹江月',  
+                isStar：0,              
                 userStar:10,//用户被收藏量
                 albumDatas:[//至多显示4个相册
                              {
@@ -387,6 +394,7 @@ userId不选或填用户本身，返回用户的收藏
                 chargeType:1,
                 chargeValue:'100',
                 coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                albumStar:10,
                 userDatas:{
                             userId:1,
                             userName:'小鸣',
@@ -402,7 +410,6 @@ userId不选或填用户本身，返回用户的收藏
                 headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                 userDescription:'人生如梦,一樽还酹江月',
                 userStar:10,//用户被收藏量
-                isStar:1,
                 albumDatas:[//至多显示4个相册
                              {
                                albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
