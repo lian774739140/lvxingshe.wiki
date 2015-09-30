@@ -177,6 +177,7 @@ POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
 * albumCity:相册所属地，必填
+* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年
 * chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
 * chargeValue:收费金额,面议不需要填  
 成功返回  
@@ -200,6 +201,7 @@ POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
 * albumCity:相册所属地，必填
+* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年
 * chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
 * chargeValue:收费金额,面议默认不需要填  
 成功返回  
@@ -236,7 +238,11 @@ userId 不填默认返回用户自身所有相册
               userId:1,
               albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
               albumTitle:'相册名',
+              albumCity:'100100',
+              albumType:1,
               albumDescription:'相册描述',
+              chargeType:1,  
+              chargeValue:'100',
               coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
               sum:5,
               c_time:'2015-09-24 15:51:55'              
@@ -263,6 +269,11 @@ userId 不填默认返回用户自身所有相册
               albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
               albumTitle:'相册名',
               albumDescription:'相册描述',
+              albumCity:'100100',
+              albumType:1,
+              albumDescription:'相册描述',
+              chargeType:1,  
+              chargeValue:'100',
               coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
               sum:5,
               c_time:'2015-09-24 15:51:55',
@@ -306,7 +317,9 @@ IM密码为APP的用户密码连续两次md(5)
 starPage为搜索起始页数，不填默认为0  
 pageNum为搜索结果数，不填默认为10  
 item为搜索内容，可选  
-* 城市  
+* 城市
+* 服务类型，如家庭游  
+
 不选默认本地搜索  
 成功返回  
 ```
@@ -319,9 +332,10 @@ item为搜索内容，可选
                 resultType:1,//搜索结果类型，1表示服务，2表示摄影师，不同类型数据结构不一样
                 albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                 albumTitle:'旅行跟拍',
-                coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                albumType:1,
                 chargeType:1,
-                chargeValue:100,
+                chargeValue:'100',
+                coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                 userDatas:{
                             userId:1,
                             userName:'小鸣',
@@ -341,6 +355,7 @@ item为搜索内容，可选
                              {
                                albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
                                albumTitle:'婚纱照',
+                               albumType:1,
                                coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907'
                              },
                              ...
@@ -356,7 +371,51 @@ item为搜索内容，可选
 # 收藏
 
 ***
-### 添加收藏 GET /star/{userId}
+### 添加收藏 GET /star/[userId]
+userId不选或填用户本身，返回用户的收藏  
+成功返回  
+```
+{
+  status:1,
+  results:[
+            {
+                resultType:1,//收藏结果类型，1表示服务，2表示摄影师，不同类型数据结构不一样
+                albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                albumTitle:'旅行跟拍',
+                albumType:1,
+                chargeType:1,
+                chargeValue:'100',
+                coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                userDatas:{
+                            userId:1,
+                            userName:'小鸣',
+                            userSex:'男',
+                            headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                          }
+             },
+             {
+                resultType:2,
+                userId:2,
+                userName:'大鸣',
+                userSex:'男',
+                headPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                userDescription:'人生如梦,一樽还酹江月',
+                userStar:10,//用户被收藏量
+                albumDatas:[//至多显示4个相册
+                             {
+                               albumUid:'e3ef76b4d5d02b0eb6a1557a9cf78907',
+                               albumTitle:'婚纱照',
+                               albumType:1,
+                               coverPhoto:'e3ef76b4d5d02b0eb6a1557a9cf78907'
+                             },
+                             ...
+                           ]
+             },
+             ...
+          ]
+}
+```
+填其他用户表示收藏或取消收藏其他用户  
 成功返回  
 `{status:1}`  
 收藏失败返回  
