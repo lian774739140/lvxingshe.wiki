@@ -246,7 +246,9 @@ userId 不填默认返回用户自身所有相册
               chargeValue:'100',
               coverPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
               sum:5,
-              c_time:'2015-09-24 15:51:55'
+              c_time:'2015-09-24 15:51:55',
+              isStar:1,
+              albumStar:10
             },
             ...
            ],
