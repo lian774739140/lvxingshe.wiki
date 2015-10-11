@@ -3,7 +3,9 @@ url:{必选参数}，[可选参数]
 GET 不存在页面返回  
 `{status:-404}`  
 POST 不存在页面返回  
-http413
+http413  
+非法输入一律返回
+`{status:-4}`
 
 # 登入注册
 
@@ -434,3 +436,15 @@ userId不选或填用户本身，返回用户的收藏
 `{status:2}`  
 失败返回  
 `{status:-1}`
+
+***
+
+# 第三方登入
+
+***
+
+### 登入 GET /third_login/{type}/{data[/data[...]]}
+type/data可选  
+* wechat/code  
+* qq/loginId/pf  
+失败返回
