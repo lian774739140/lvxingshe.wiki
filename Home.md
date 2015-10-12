@@ -180,7 +180,7 @@ POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述  
 * albumCity:相册所属地，必填
-* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年
+* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年,6个人游
 * chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
 * chargeValue:收费金额,面议不需要填  
 成功返回  
@@ -204,7 +204,7 @@ POST参数
 * albumTitle:相册标题
 * albumDescription:相册描述
 * albumCity:相册所属地，必填
-* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年
+* albumType:服务类型,1表示家庭,2情侣,3朋友,4蜜月,5周年,6个人游
 * chargeType:收费类型,1表示每单,2表示每小时,3表示每天,4表示面议  
 * chargeValue:收费金额,面议默认不需要填  
 成功返回  
