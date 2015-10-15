@@ -5,7 +5,8 @@ GET 不存在页面返回
 POST 不存在页面返回  
 http413  
 非法输入一律返回
-`{status:-4}`
+`{status:-4}`  
+
 
 # 登入注册
 
@@ -444,7 +445,42 @@ userId不选或填用户本身，返回用户的收藏
 ***
 
 ### 登入 GET /third_login/{type}/{data[/data[...]]}
-type/data可选  
-* wechat/code  
-* qq/loginId/pf  
-失败返回
+如果是通过app授权,type/data可选  
+* wechat/accessToken  
+* weibo/accessToken  
+
+如果是通过web页面授权，回调地址填写  
+* wechat/
+* weibo/  
+
+##### 注意结尾要有‘/’
+授权失败返回  
+`{status:-1}`
+首次成功登入返回  
+`{status:2}`  
+成功登入返回  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+
+### 注册以及绑定 POST /third_login/{type/data[/type/data[...]]}
+type/data可选：  
+* phone/phoneNumber/code
+* weibo/accessToken
+* wechat/accessToken  
+
+如，/third_login/weibo/accessToken/wechat/accessToken，表示注册新帐号并绑定微博微信
+
+授权失败返回  
+`{status:-1}`
+成功登入返回  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+
+
+***
+
+# 返回码
+
+***
+
+### 系统错误
+* 数据库连接错误：{status:-1000}  
+
