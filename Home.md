@@ -461,13 +461,14 @@ userId不选或填用户本身，返回用户的收藏
 成功登入返回  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 
-### 注册和（或）绑定 POST /third_login/{type/data[/type/data[...]]}
-type/data可选：  
-* phone/phoneNumber/code
-* weibo/accessToken
-* wechat/accessToken  
+### 注册和（或）绑定 POST /third_login
+POST可选：  
+* phoneNumber:电话号码
+* phoneCode:短信验证码
+* wechatAccessToken:微信accessToken
+* weiboAccessToken:微博accessToken  
 
-如，/third_login/weibo/accessToken/wechat/accessToken，若无有效登入token，表示注册新帐号并绑定微博微信;若已登入，表示当前帐号绑定微博微信  
+如，POST了 wechatAccessToken和weiboAccessToken，若无有效登入token，表示注册新帐号并绑定微博微信;若已登入，表示当前帐号绑定微博微信  
 
 授权失败返回  
 `{status:-1}`  
