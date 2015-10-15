@@ -455,7 +455,7 @@ userId不选或填用户本身，返回用户的收藏
 
 ##### 注意结尾要有‘/’
 授权失败返回  
-`{status:-1}`
+`{status:-1}`  
 首次成功登入返回  
 `{status:2}`  
 成功登入返回  
@@ -470,7 +470,7 @@ type/data可选：
 如，/third_login/weibo/accessToken/wechat/accessToken，表示注册新帐号并绑定微博微信
 
 授权失败返回  
-`{status:-1}`
+`{status:-1}`  
 成功登入返回  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
 
