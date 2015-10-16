@@ -32,7 +32,9 @@ post参数见下表，可选0到多个
 成功返回  
 * userCity:六位城市码，如010101
 * userDescription:个人描述，400字（中文）以内  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+
+成功返回  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 验证码失败返回  
 `{status:-1}`  
 手机号码已使用  
@@ -44,7 +46,7 @@ token存入cookie中，默认有效期3个月
 
 ### 用户登入 GET /login/{account}/{md5(password)}/[code]
 成功返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 账户或密码错误返回  
 `{status:-1}`  
 code验证码错误返回  
@@ -459,7 +461,7 @@ userId不选或填用户本身，返回用户的收藏
 首次成功登入返回  
 `{status:2}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}//easemob需md5`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 
 ### 注册和（或）绑定 POST /third_login
 POST可选：  
@@ -474,7 +476,7 @@ POST可选：
 授权失败返回  
 `{status:-1}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 
 
 ***
