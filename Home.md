@@ -145,7 +145,7 @@ item可选参数
 * userSex:性别
 * headPhoto:头像key
 * userCity:六位城市码，如010101  
-* status:用户类型，1为摄影师，2为普通用户
+* status:用户类型，1为摄影师，2为普通用户,0表示未选身份
 * r_time:用户注册时间，如，2015-09-19 16:13:03  
 查询返回  
 ```
@@ -463,8 +463,9 @@ userId不选或填用户本身，返回用户的收藏
 
 ### 注册和（或）绑定 POST /third_login
 POST可选：  
-* phoneNumber:电话号码
-* phoneCode:短信验证码
+* status:身份，1表示摄影师，2表示普通用户。不选默认status为1。
+* phone:电话号码
+* pwd:md5(password)
 * wechatAccessToken:微信accessToken
 * weiboAccessToken:微博accessToken  
 
@@ -482,6 +483,8 @@ POST可选：
 
 ***
 
-### 系统错误
+### 错误码
+* 非法参数：{status:-4}
+* 参数缺失：{status:-5}
 * 数据库连接错误：{status:-1000}  
-
+* 上传表单错误：{status:-1001}
