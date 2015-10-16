@@ -459,7 +459,7 @@ userId不选或填用户本身，返回用户的收藏
 首次成功登入返回  
 `{status:2}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}//easemob需md5`  
 
 ### 注册和（或）绑定 POST /third_login
 POST可选：  
