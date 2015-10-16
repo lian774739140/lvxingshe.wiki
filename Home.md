@@ -493,19 +493,11 @@ item可选
 * qq  
 
 成功返回  
-```
-{
-  status:1,
-  bindAccount:['wechat']
-}
-```  
+`{status:1}`  
 失败返回  
-```
-{
-  status:-1,
-  bindAccount:['weibo','wechat']
-}
-```  
+`{status:-1}`  
+因解绑后无登入帐号而失败返回  
+`{status:-2}`
 
 ***
 
