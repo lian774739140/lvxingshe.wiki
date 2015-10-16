@@ -486,7 +486,7 @@ POST可选：
 成功登入返回  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 
-### 取消绑定 DELETE /third_login/[item[/item[...]]
+### 取消绑定 DELETE /third_login/{item[/item[...]}
 item可选  
 * weibo
 * wechat
