@@ -446,7 +446,15 @@ userId不选或填用户本身，返回用户的收藏
 
 ***
 
-### 登入 GET /third_login/{type}/{data[/data[...]]}
+### 登入或查看 GET /third_login/[type/data]
+不填type/data表示查看用户第三方绑定情况  
+成功返回  
+```
+{
+  status:1,
+  bindAccount:['weibo','wechat']
+}
+```  
 如果是通过app授权,type/data可选  
 * wechat/accessToken  
 * weibo/accessToken  
@@ -478,6 +486,26 @@ POST可选：
 成功登入返回  
 `{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 
+### 取消绑定 DELETE /third_login/[item[/item[...]]
+item可选  
+* weibo
+* wechat
+* qq  
+
+成功返回  
+```
+{
+  status:1,
+  bindAccount:['wechat']
+}
+```  
+失败返回  
+```
+{
+  status:-1,
+  bindAccount:['weibo','wechat']
+}
+```  
 
 ***
 
