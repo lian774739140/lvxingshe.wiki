@@ -58,7 +58,7 @@ code验证码错误返回
 将获取的token保存在cookie中，成功将在返回的JSON中包含属性值  
 `account:[帐号ID,帐号级别,帐号昵称，帐号身份]`  
 失败或者直接浏览将在返回的JSON中包含属性值  
-`account:[0,0,'',2]`  
+`account:[0,0,null,2]`  
 ##### 注意，在需要token的GET请求中，无token或错误的token将一律返回  
 `{status:-10}`  
 在需要token的请求中，因用户被锁定将返回  
