@@ -222,7 +222,14 @@ POST参数
 }
 ```
 相册不存在或不属于该用户返回  
-`{status:-2}`
+`{status:-2}`  
+删除失败  
+`{status:-6}`  
+未找到正确图片  
+`{status:-7}`  
+超过单个相册的图片上限（10张）  
+`{status:-8}`
+
 
 ### 删除相册 GET /album/delete/{albumUid}
 成功返回  
