@@ -197,8 +197,10 @@ POST参数
          }
 }
 ```
-创建失败，超过允许创建相册数（5个）返回  
-`{status:-2}`
+创建失败返回  
+`{status:-2}`  
+超过允许创建相册数（5个）返回  
+`{status:-3}`  
 
 ### 相册添加 POST /album/edit/{albumUid}/{newPhotoCount}/{coverPhotoId}/[deletePhotoId[/deletePhotoId[...]]]
 newPhotoCount:新传图片数量，填0表示无新增，一个相册最多10张  
