@@ -65,7 +65,7 @@ token存入cookie中，默认有效期3个月
 code验证码错误返回  
 `{status:-2}`  
 登入成功但该用户并未完成信息填写  
-`{status:-3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`
+`{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`
 
 ***
 
