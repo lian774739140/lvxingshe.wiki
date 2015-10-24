@@ -154,7 +154,8 @@ item可选参数
 * userName:姓名
 * userSex:性别
 * headPhoto:头像key
-* userCity:六位城市码，如010101  
+* userCity:六位城市码，如010101
+* userDescription:用户简介
 * status:用户类型，1为摄影师，2为普通用户,0表示未选身份
 * r_time:用户注册时间，如，2015-09-19 16:13:03  
 查询返回  
