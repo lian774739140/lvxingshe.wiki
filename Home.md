@@ -29,7 +29,6 @@ post参数见下表，可选0到多个
 * userName:姓名
 * userSex:性别，值只能为‘男’或‘女’
 * headPhoto:上传大小不超过2M，格式为png/jpeg/jpg，服务器一旦捕获非法上传将返回http413，断开连接，并锁定用户rank为-30  
-成功返回  
 * userCity:六位城市码，如010101
 * userDescription:个人描述，400字（中文）以内  
 
@@ -67,13 +66,7 @@ code验证码错误返回
 登入成功但该用户并未完成信息填写  
 `{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`
 
-***
-
-### token登入
-将获取的token保存在cookie中，成功将在返回的JSON中包含属性值  
-`account:[帐号ID,帐号级别,帐号昵称，帐号身份]`  
-失败或者直接浏览将在返回的JSON中包含属性值  
-`account:[0,0,null,2]`  
+##### 将获取的token保存在cookie中
 ##### 注意，在需要token的GET请求中，无token或错误的token将一律返回  
 `{status:-10}`  
 在需要token的请求中，因用户被锁定将返回  
@@ -470,8 +463,8 @@ userId不选或填用户本身，返回用户的收藏
 
 ***
 
-### 登入或查看 GET /third_login/[currentUrl/][type/data]
-通过web页面授权，必须填写currentUrl，为登入成功后的回调地址。app授权不需填。  
+### 登入或查看 GET /third_login/[currentPath/][type/data]
+通过web页面授权，必须填写currentPath，为登入成功后的回调地址(仅为urlPath)。app授权不需填。  
 不填type/data表示查看用户第三方绑定情况  
 成功返回  
 ```
@@ -492,13 +485,28 @@ userId不选或填用户本身，返回用户的收藏
 授权失败返回  
 `{status:-1}`  
 首次成功登入返回  
-`{status:2,currentPath:'xhxhxh'}//currentPath表示登入后回跳页面`  
+`{status:2,accessTpye:'weibo',accessToken:'6b969524a0b9cdac19ea35074bc634e9',currentPath:'xhxhxh'}//currentPath表示登入后回跳页面`  
 登入成功但未补全个人信息返回  
-`{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9',currentPath:'xhxhxh'}`  
+`{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9',currentPath:'xhxhxh'}`  
+```
+{
+  status:1,
+  token:"6b969524a0b9cdac19ea35074bc634e9",
+  userId:0，
+  easemob:'6b969524a0b9cdac19ea35074bc634e9',
+  userDatas:{
+              userName:'小小明',
+              userSex:'女',
+              headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
+              userCity:'100100'
+  },
+  currentPath:'xhxhxh'
+}
+```  
 
-### 注册和（或）绑定 POST /third_login
+### 注册和（或）绑定 POST /third_login[/currentPath]
+currentPath为成功后回调地址，不填默认首页  
 POST可选：  
 * status:身份，1表示摄影师，2表示普通用户。不选默认status为1。
 * phone:电话号码
@@ -511,7 +519,23 @@ POST可选：
 授权失败返回  
 `{status:-1}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
+```
+{
+  status:1,
+  token:"6b969524a0b9cdac19ea35074bc634e9",
+  userId:0，
+  easemob:'6b969524a0b9cdac19ea35074bc634e9',
+  userDatas:{
+              userName:'小小明',
+              userSex:'女',
+              headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
+              userCity:'100100'
+  },
+  currentPath:'xhxhxh'
+}
+```  
+成功登入但第三方信息获取不全返回  
+`{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
 
 ### 取消绑定 DELETE /third_login/{item[/item[...]}
 item可选  
