@@ -470,7 +470,8 @@ userId不选或填用户本身，返回用户的收藏
 
 ***
 
-### 登入或查看 GET /third_login/[type/data]
+### 登入或查看 GET /third_login/[currentUrl/][type/data]
+通过web页面授权，必须填写currentUrl，为登入成功后的回调地址。app授权不需填。  
 不填type/data表示查看用户第三方绑定情况  
 成功返回  
 ```
@@ -491,9 +492,11 @@ userId不选或填用户本身，返回用户的收藏
 授权失败返回  
 `{status:-1}`  
 首次成功登入返回  
-`{status:2}`  
+`{status:2,currentPath:'xhxhxh'}//currentPath表示登入后回跳页面`  
+登入成功但未补全个人信息返回  
+`{status:3,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9',currentPath:'xhxhxh'}`  
 成功登入返回  
-`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9'}`  
+`{status:1,token:"6b969524a0b9cdac19ea35074bc634e9",userId:0，easemob:'6b969524a0b9cdac19ea35074bc634e9',currentPath:'xhxhxh'}`  
 
 ### 注册和（或）绑定 POST /third_login
 POST可选：  
