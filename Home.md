@@ -179,6 +179,39 @@ item可选参数
 }
 ```
 
+### 查看主页信息 GET/home[/userId]
+userId不填默认为自己  
+成功返回  
+```
+{
+  status:1,
+  userDatas:{
+              userId:1,
+              userName:'大大明',
+              userSex:'女',
+              userDescription:'hello world',
+              userCity:'100100',
+              headPhoto:'06d556092e83e759a1bf3ef75bd27d4f',
+              status:1,
+              isStar:1,
+              userStar:3
+  },
+  albumDatas:{
+                [
+                   albumUid:'06d556092e83e759a1bf3ef75bd27d4f',
+                   albumTitle:'test',
+                   isStar:0,
+                   albumStar:3,
+                   albumDescrition:'albumDatas包含了album的绝大部分可读信息',
+                   ...
+                 ],
+                 [
+                   ...
+                 ],
+                 ...
+  }
+}
+```
 ***
 
 # 图片处理
