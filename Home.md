@@ -85,7 +85,7 @@ code验证码错误返回
 失败返回  
 `{status:-1}`
 
-### 帐号重置 POST /password/{newPassword}/{code}
+### 帐号重置 POST /password/{phone}/{md5(newPassword)}/{code}
 成功返回  
 `{status:1}`  
 失败返回  
