@@ -55,7 +55,8 @@ token存入cookie中，默认有效期3个月
               userName:'中铭'，
               userSex:'男',
               headPhoto:'upload_054b75944d5e689d39f4cba393812993.png',
-              userCity:'100100'
+              userCity:'100100',
+              status:1
             }
 }
 ```  
@@ -78,7 +79,7 @@ code验证码错误返回
 * ————————0:未注册的用户（游客）
 * ——————-30:注册但恶意上传头像的用户
 
-### 忘记密码 GET /password
+### 忘记密码 GET /password/{phone}
 向手机发送修改密码的验证码  
 成功返回  
 `{status:1}`  
